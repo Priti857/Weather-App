@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <style>
+    *{
+        margin: 0;
+        padding: 0;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        box-sizing: border-box;
+    
+    }
+    body{
+        background-color: black;
+
+    }
+    .card{
+        width: 30%;
+        max-width: 30%;
+        background: linear-gradient(135deg,#00feba ,#5b5b5b);
+        color: #fff;
+         margin: 100px auto 0 ;
+        border-radius: 20px;
+        padding: 40px 35px;
+        text-align: center;
+    }
+    .surch input{
+        border: 0;
+        outline: 0;
+        background-color: #ffffff;
+        color: rgb(16, 15, 15);
+        padding: 10px 25px;
+        height: 60px;
+        border-radius: 30px;
+        flex: 1;
+        margin-right: 16px;
+        font-size: 20px;
+    }
+  .surch button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #0ea22e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    }
+
+    .surch button:hover {
+    background: #1f6692;
+    }       
+
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="card">
+        <h1>🌦 Weather App</h1>
+        <div class="surch">
+            <input type="text" placeholder="Location">
+            <br>
+            <button id="searchBtn">Search</button>
+        </div>
+        <div class="weather">
+            <img src="Img/weather (1).png" alt="" class="weather-icon">
+            <h1 class="temp"></h1>
+            <h2 class="city"></h2>
+        </div>
+    </div>
+
+
+    <script>
+
+    
+        
+
+    const API_KEY = "b2f0dd1ec4f78f2277a072ee3e16a863";
+    const API_URL = "https://api.openweathermap.org/data/2.5/weather?&units=metric&q=";
+
+    const surchbox = document.querySelector(".surch input");
+    const btn = document.querySelector(".surch button");
+
+    async function cheackweather(city) {
+        const response = await fetch(API_URL + city + `&appid=${API_KEY}`);
+        const data = await response.json();
+        console.log(data);
+
+        document.querySelector(".city").innerHTML = data.name;
+        document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+    }
+
+    btn.addEventListener("click", () => {
+    cheackweather(surchbox.value);
+    });
+
+        
+        
+
+    </script>
+</body>
+</html>
